@@ -1,0 +1,41 @@
+all:
+  vars:
+    # The generated inventory is assumed to be used from the clab host.
+    # Hence no http proxy should be used. Therefore we make sure the http
+    # module does not attempt using any global http proxy.
+    ansible_httpapi_use_proxy: false
+  children:
+    ceos:
+      vars:
+        # ansible_connection: set ansible_connection variable if required
+        ansible_user: admin
+        ansible_password: admin
+      hosts:
+        clab-varad-evpn-Host-A:
+          ansible_host: 172.20.20.7
+        clab-varad-evpn-Host-B:
+          ansible_host: 172.20.20.13
+        clab-varad-evpn-Host-C:
+          ansible_host: 172.20.20.6
+        clab-varad-evpn-Host-D:
+          ansible_host: 172.20.20.8
+        clab-varad-evpn-Host-E:
+          ansible_host: 172.20.20.14
+        clab-varad-evpn-Host-F:
+          ansible_host: 172.20.20.11
+        clab-varad-evpn-Leaf1:
+          ansible_host: 172.20.20.4
+        clab-varad-evpn-Leaf2:
+          ansible_host: 172.20.20.9
+        clab-varad-evpn-Leaf3:
+          ansible_host: 172.20.20.3
+        clab-varad-evpn-Leaf4:
+          ansible_host: 172.20.20.15
+        clab-varad-evpn-Leaf5:
+          ansible_host: 172.20.20.10
+        clab-varad-evpn-Leaf6:
+          ansible_host: 172.20.20.5
+        clab-varad-evpn-Spine1:
+          ansible_host: 172.20.20.2
+        clab-varad-evpn-Spine2:
+          ansible_host: 172.20.20.12

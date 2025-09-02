@@ -1,0 +1,37 @@
+all:
+  children:
+    FABRIC:
+      children:
+        SPINE:
+          hosts:
+            Spine1:
+              ansible_host: 172.20.20.2
+            Spine2:
+              ansible_host: 172.20.20.12
+        LEAF:
+          children:
+            POD_1:
+              hosts:
+                Leaf1:
+                  ansible_host: 172.20.20.4
+                Leaf2:
+                  ansible_host: 172.20.20.9
+            POD_2:
+              hosts:
+                Leaf3:
+                  ansible_host: 172.20.20.3
+                Leaf4:
+                  ansible_host: 172.20.20.15
+            POD_3:
+              hosts:
+                Leaf5:
+                  ansible_host: 172.20.20.10
+                Leaf6:
+                  ansible_host: 172.20.20.5
+    NETWORK_SERVICES:
+      children:
+        LEAF:
+    CONNECTED_ENDPOINTS:
+      children:
+        LEAF:
+

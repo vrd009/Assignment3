@@ -1,0 +1,850 @@
+{
+  "name": "varad-evpn",
+  "type": "clab",
+  "clab": {
+    "config": {
+      "prefix": "clab",
+      "mgmt": {
+        "network": "clab",
+        "bridge": "br-42d8179d2e61",
+        "ipv4-subnet": "172.20.20.0/24",
+        "ipv4-gw": "172.20.20.1",
+        "ipv6-subnet": "3fff:172:20:20::/64",
+        "ipv6-gw": "3fff:172:20:20::1",
+        "mtu": 1500,
+        "external-access": true
+      }
+    }
+  },
+  "ssh-pub-keys": [],
+  "nodes": {
+    "Host-A": {
+      "index": "0",
+      "shortname": "Host-A",
+      "longname": "clab-varad-evpn-Host-A",
+      "fqdn": "Host-A.varad-evpn.io",
+      "group": "",
+      "labdir": "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/clab-varad-evpn/Host-A",
+      "kind": "ceos",
+      "image": "ceos:4.34.1F",
+      "mgmt-net": "",
+      "mgmt-intf": "Management0",
+      "mgmt-ipv4-address": "172.20.20.7",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::7",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "00:1c:73:6c:c1:96",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-42d8179d2e61",
+        "clab-node-group": "",
+        "clab-node-kind": "ceos",
+        "clab-node-lab-dir": "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/clab-varad-evpn/Host-A",
+        "clab-node-longname": "clab-varad-evpn-Host-A",
+        "clab-node-name": "Host-A",
+        "clab-node-type": "",
+        "clab-owner": "varad",
+        "clab-topo-file": "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/varad-evpn.yaml",
+        "containerlab": "varad-evpn"
+      },
+      "port-bindings": [
+      ]
+    },
+    "Host-B": {
+      "index": "1",
+      "shortname": "Host-B",
+      "longname": "clab-varad-evpn-Host-B",
+      "fqdn": "Host-B.varad-evpn.io",
+      "group": "",
+      "labdir": "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/clab-varad-evpn/Host-B",
+      "kind": "ceos",
+      "image": "ceos:4.34.1F",
+      "mgmt-net": "",
+      "mgmt-intf": "Management0",
+      "mgmt-ipv4-address": "172.20.20.13",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::d",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "00:1c:73:bc:22:2f",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-42d8179d2e61",
+        "clab-node-group": "",
+        "clab-node-kind": "ceos",
+        "clab-node-lab-dir": "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/clab-varad-evpn/Host-B",
+        "clab-node-longname": "clab-varad-evpn-Host-B",
+        "clab-node-name": "Host-B",
+        "clab-node-type": "",
+        "clab-owner": "varad",
+        "clab-topo-file": "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/varad-evpn.yaml",
+        "containerlab": "varad-evpn"
+      },
+      "port-bindings": [
+      ]
+    },
+    "Host-C": {
+      "index": "2",
+      "shortname": "Host-C",
+      "longname": "clab-varad-evpn-Host-C",
+      "fqdn": "Host-C.varad-evpn.io",
+      "group": "",
+      "labdir": "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/clab-varad-evpn/Host-C",
+      "kind": "ceos",
+      "image": "ceos:4.34.1F",
+      "mgmt-net": "",
+      "mgmt-intf": "Management0",
+      "mgmt-ipv4-address": "172.20.20.6",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::6",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "00:1c:73:95:ba:38",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-42d8179d2e61",
+        "clab-node-group": "",
+        "clab-node-kind": "ceos",
+        "clab-node-lab-dir": "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/clab-varad-evpn/Host-C",
+        "clab-node-longname": "clab-varad-evpn-Host-C",
+        "clab-node-name": "Host-C",
+        "clab-node-type": "",
+        "clab-owner": "varad",
+        "clab-topo-file": "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/varad-evpn.yaml",
+        "containerlab": "varad-evpn"
+      },
+      "port-bindings": [
+      ]
+    },
+    "Host-D": {
+      "index": "3",
+      "shortname": "Host-D",
+      "longname": "clab-varad-evpn-Host-D",
+      "fqdn": "Host-D.varad-evpn.io",
+      "group": "",
+      "labdir": "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/clab-varad-evpn/Host-D",
+      "kind": "ceos",
+      "image": "ceos:4.34.1F",
+      "mgmt-net": "",
+      "mgmt-intf": "Management0",
+      "mgmt-ipv4-address": "172.20.20.8",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::8",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "00:1c:73:a4:0a:19",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-42d8179d2e61",
+        "clab-node-group": "",
+        "clab-node-kind": "ceos",
+        "clab-node-lab-dir": "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/clab-varad-evpn/Host-D",
+        "clab-node-longname": "clab-varad-evpn-Host-D",
+        "clab-node-name": "Host-D",
+        "clab-node-type": "",
+        "clab-owner": "varad",
+        "clab-topo-file": "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/varad-evpn.yaml",
+        "containerlab": "varad-evpn"
+      },
+      "port-bindings": [
+      ]
+    },
+    "Host-E": {
+      "index": "4",
+      "shortname": "Host-E",
+      "longname": "clab-varad-evpn-Host-E",
+      "fqdn": "Host-E.varad-evpn.io",
+      "group": "",
+      "labdir": "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/clab-varad-evpn/Host-E",
+      "kind": "ceos",
+      "image": "ceos:4.34.1F",
+      "mgmt-net": "",
+      "mgmt-intf": "Management0",
+      "mgmt-ipv4-address": "172.20.20.14",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::e",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "00:1c:73:69:04:62",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-42d8179d2e61",
+        "clab-node-group": "",
+        "clab-node-kind": "ceos",
+        "clab-node-lab-dir": "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/clab-varad-evpn/Host-E",
+        "clab-node-longname": "clab-varad-evpn-Host-E",
+        "clab-node-name": "Host-E",
+        "clab-node-type": "",
+        "clab-owner": "varad",
+        "clab-topo-file": "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/varad-evpn.yaml",
+        "containerlab": "varad-evpn"
+      },
+      "port-bindings": [
+      ]
+    },
+    "Host-F": {
+      "index": "5",
+      "shortname": "Host-F",
+      "longname": "clab-varad-evpn-Host-F",
+      "fqdn": "Host-F.varad-evpn.io",
+      "group": "",
+      "labdir": "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/clab-varad-evpn/Host-F",
+      "kind": "ceos",
+      "image": "ceos:4.34.1F",
+      "mgmt-net": "",
+      "mgmt-intf": "Management0",
+      "mgmt-ipv4-address": "172.20.20.11",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::b",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "00:1c:73:c1:ff:f0",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-42d8179d2e61",
+        "clab-node-group": "",
+        "clab-node-kind": "ceos",
+        "clab-node-lab-dir": "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/clab-varad-evpn/Host-F",
+        "clab-node-longname": "clab-varad-evpn-Host-F",
+        "clab-node-name": "Host-F",
+        "clab-node-type": "",
+        "clab-owner": "varad",
+        "clab-topo-file": "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/varad-evpn.yaml",
+        "containerlab": "varad-evpn"
+      },
+      "port-bindings": [
+      ]
+    },
+    "Leaf1": {
+      "index": "6",
+      "shortname": "Leaf1",
+      "longname": "clab-varad-evpn-Leaf1",
+      "fqdn": "Leaf1.varad-evpn.io",
+      "group": "",
+      "labdir": "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/clab-varad-evpn/Leaf1",
+      "kind": "ceos",
+      "image": "ceos:4.34.1F",
+      "mgmt-net": "",
+      "mgmt-intf": "Management0",
+      "mgmt-ipv4-address": "172.20.20.4",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::4",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "00:1c:73:4a:49:ef",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-42d8179d2e61",
+        "clab-node-group": "",
+        "clab-node-kind": "ceos",
+        "clab-node-lab-dir": "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/clab-varad-evpn/Leaf1",
+        "clab-node-longname": "clab-varad-evpn-Leaf1",
+        "clab-node-name": "Leaf1",
+        "clab-node-type": "",
+        "clab-owner": "varad",
+        "clab-topo-file": "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/varad-evpn.yaml",
+        "containerlab": "varad-evpn"
+      },
+      "port-bindings": [
+      ]
+    },
+    "Leaf2": {
+      "index": "7",
+      "shortname": "Leaf2",
+      "longname": "clab-varad-evpn-Leaf2",
+      "fqdn": "Leaf2.varad-evpn.io",
+      "group": "",
+      "labdir": "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/clab-varad-evpn/Leaf2",
+      "kind": "ceos",
+      "image": "ceos:4.34.1F",
+      "mgmt-net": "",
+      "mgmt-intf": "Management0",
+      "mgmt-ipv4-address": "172.20.20.9",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::9",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "00:1c:73:d1:e4:18",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-42d8179d2e61",
+        "clab-node-group": "",
+        "clab-node-kind": "ceos",
+        "clab-node-lab-dir": "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/clab-varad-evpn/Leaf2",
+        "clab-node-longname": "clab-varad-evpn-Leaf2",
+        "clab-node-name": "Leaf2",
+        "clab-node-type": "",
+        "clab-owner": "varad",
+        "clab-topo-file": "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/varad-evpn.yaml",
+        "containerlab": "varad-evpn"
+      },
+      "port-bindings": [
+      ]
+    },
+    "Leaf3": {
+      "index": "8",
+      "shortname": "Leaf3",
+      "longname": "clab-varad-evpn-Leaf3",
+      "fqdn": "Leaf3.varad-evpn.io",
+      "group": "",
+      "labdir": "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/clab-varad-evpn/Leaf3",
+      "kind": "ceos",
+      "image": "ceos:4.34.1F",
+      "mgmt-net": "",
+      "mgmt-intf": "Management0",
+      "mgmt-ipv4-address": "172.20.20.3",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::3",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "00:1c:73:97:85:4b",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-42d8179d2e61",
+        "clab-node-group": "",
+        "clab-node-kind": "ceos",
+        "clab-node-lab-dir": "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/clab-varad-evpn/Leaf3",
+        "clab-node-longname": "clab-varad-evpn-Leaf3",
+        "clab-node-name": "Leaf3",
+        "clab-node-type": "",
+        "clab-owner": "varad",
+        "clab-topo-file": "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/varad-evpn.yaml",
+        "containerlab": "varad-evpn"
+      },
+      "port-bindings": [
+      ]
+    },
+    "Leaf4": {
+      "index": "9",
+      "shortname": "Leaf4",
+      "longname": "clab-varad-evpn-Leaf4",
+      "fqdn": "Leaf4.varad-evpn.io",
+      "group": "",
+      "labdir": "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/clab-varad-evpn/Leaf4",
+      "kind": "ceos",
+      "image": "ceos:4.34.1F",
+      "mgmt-net": "",
+      "mgmt-intf": "Management0",
+      "mgmt-ipv4-address": "172.20.20.15",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::f",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "00:1c:73:de:6e:c0",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-42d8179d2e61",
+        "clab-node-group": "",
+        "clab-node-kind": "ceos",
+        "clab-node-lab-dir": "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/clab-varad-evpn/Leaf4",
+        "clab-node-longname": "clab-varad-evpn-Leaf4",
+        "clab-node-name": "Leaf4",
+        "clab-node-type": "",
+        "clab-owner": "varad",
+        "clab-topo-file": "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/varad-evpn.yaml",
+        "containerlab": "varad-evpn"
+      },
+      "port-bindings": [
+      ]
+    },
+    "Leaf5": {
+      "index": "10",
+      "shortname": "Leaf5",
+      "longname": "clab-varad-evpn-Leaf5",
+      "fqdn": "Leaf5.varad-evpn.io",
+      "group": "",
+      "labdir": "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/clab-varad-evpn/Leaf5",
+      "kind": "ceos",
+      "image": "ceos:4.34.1F",
+      "mgmt-net": "",
+      "mgmt-intf": "Management0",
+      "mgmt-ipv4-address": "172.20.20.10",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::a",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "00:1c:73:04:11:70",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-42d8179d2e61",
+        "clab-node-group": "",
+        "clab-node-kind": "ceos",
+        "clab-node-lab-dir": "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/clab-varad-evpn/Leaf5",
+        "clab-node-longname": "clab-varad-evpn-Leaf5",
+        "clab-node-name": "Leaf5",
+        "clab-node-type": "",
+        "clab-owner": "varad",
+        "clab-topo-file": "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/varad-evpn.yaml",
+        "containerlab": "varad-evpn"
+      },
+      "port-bindings": [
+      ]
+    },
+    "Leaf6": {
+      "index": "11",
+      "shortname": "Leaf6",
+      "longname": "clab-varad-evpn-Leaf6",
+      "fqdn": "Leaf6.varad-evpn.io",
+      "group": "",
+      "labdir": "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/clab-varad-evpn/Leaf6",
+      "kind": "ceos",
+      "image": "ceos:4.34.1F",
+      "mgmt-net": "",
+      "mgmt-intf": "Management0",
+      "mgmt-ipv4-address": "172.20.20.5",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::5",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "00:1c:73:e8:b9:f3",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-42d8179d2e61",
+        "clab-node-group": "",
+        "clab-node-kind": "ceos",
+        "clab-node-lab-dir": "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/clab-varad-evpn/Leaf6",
+        "clab-node-longname": "clab-varad-evpn-Leaf6",
+        "clab-node-name": "Leaf6",
+        "clab-node-type": "",
+        "clab-owner": "varad",
+        "clab-topo-file": "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/varad-evpn.yaml",
+        "containerlab": "varad-evpn"
+      },
+      "port-bindings": [
+      ]
+    },
+    "Spine1": {
+      "index": "12",
+      "shortname": "Spine1",
+      "longname": "clab-varad-evpn-Spine1",
+      "fqdn": "Spine1.varad-evpn.io",
+      "group": "",
+      "labdir": "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/clab-varad-evpn/Spine1",
+      "kind": "ceos",
+      "image": "ceos:4.34.1F",
+      "mgmt-net": "",
+      "mgmt-intf": "Management0",
+      "mgmt-ipv4-address": "172.20.20.2",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::2",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "00:1c:73:4a:07:63",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-42d8179d2e61",
+        "clab-node-group": "",
+        "clab-node-kind": "ceos",
+        "clab-node-lab-dir": "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/clab-varad-evpn/Spine1",
+        "clab-node-longname": "clab-varad-evpn-Spine1",
+        "clab-node-name": "Spine1",
+        "clab-node-type": "",
+        "clab-owner": "varad",
+        "clab-topo-file": "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/varad-evpn.yaml",
+        "containerlab": "varad-evpn"
+      },
+      "port-bindings": [
+      ]
+    },
+    "Spine2": {
+      "index": "13",
+      "shortname": "Spine2",
+      "longname": "clab-varad-evpn-Spine2",
+      "fqdn": "Spine2.varad-evpn.io",
+      "group": "",
+      "labdir": "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/clab-varad-evpn/Spine2",
+      "kind": "ceos",
+      "image": "ceos:4.34.1F",
+      "mgmt-net": "",
+      "mgmt-intf": "Management0",
+      "mgmt-ipv4-address": "172.20.20.12",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::c",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "00:1c:73:9e:6a:02",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-42d8179d2e61",
+        "clab-node-group": "",
+        "clab-node-kind": "ceos",
+        "clab-node-lab-dir": "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/clab-varad-evpn/Spine2",
+        "clab-node-longname": "clab-varad-evpn-Spine2",
+        "clab-node-name": "Spine2",
+        "clab-node-type": "",
+        "clab-owner": "varad",
+        "clab-topo-file": "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/varad-evpn.yaml",
+        "containerlab": "varad-evpn"
+      },
+      "port-bindings": [
+      ]
+    }
+  },
+  "links": [
+    {
+      "a": {
+        "node": "Spine1",
+        "interface": "eth1",
+        "mac": "aa:c1:ab:ff:df:ca",
+        "peer": "z"
+      },
+      "z": {
+        "node": "Leaf1",
+        "interface": "eth1",
+        "mac": "aa:c1:ab:f1:31:53",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "Spine1",
+        "interface": "eth2",
+        "mac": "aa:c1:ab:04:e3:73",
+        "peer": "z"
+      },
+      "z": {
+        "node": "Leaf2",
+        "interface": "eth1",
+        "mac": "aa:c1:ab:7c:0a:2a",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "Spine1",
+        "interface": "eth3",
+        "mac": "aa:c1:ab:1f:e1:47",
+        "peer": "z"
+      },
+      "z": {
+        "node": "Leaf3",
+        "interface": "eth1",
+        "mac": "aa:c1:ab:94:fc:81",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "Spine1",
+        "interface": "eth4",
+        "mac": "aa:c1:ab:8c:40:9e",
+        "peer": "z"
+      },
+      "z": {
+        "node": "Leaf4",
+        "interface": "eth1",
+        "mac": "aa:c1:ab:1b:37:d7",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "Spine1",
+        "interface": "eth5",
+        "mac": "aa:c1:ab:be:11:28",
+        "peer": "z"
+      },
+      "z": {
+        "node": "Leaf5",
+        "interface": "eth1",
+        "mac": "aa:c1:ab:76:22:ad",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "Spine1",
+        "interface": "eth6",
+        "mac": "aa:c1:ab:57:8a:9b",
+        "peer": "z"
+      },
+      "z": {
+        "node": "Leaf6",
+        "interface": "eth1",
+        "mac": "aa:c1:ab:f6:34:80",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "Spine2",
+        "interface": "eth1",
+        "mac": "aa:c1:ab:8c:e4:60",
+        "peer": "z"
+      },
+      "z": {
+        "node": "Leaf1",
+        "interface": "eth2",
+        "mac": "aa:c1:ab:64:a2:8e",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "Spine2",
+        "interface": "eth2",
+        "mac": "aa:c1:ab:d2:36:08",
+        "peer": "z"
+      },
+      "z": {
+        "node": "Leaf2",
+        "interface": "eth2",
+        "mac": "aa:c1:ab:b4:25:fc",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "Spine2",
+        "interface": "eth3",
+        "mac": "aa:c1:ab:32:11:07",
+        "peer": "z"
+      },
+      "z": {
+        "node": "Leaf3",
+        "interface": "eth2",
+        "mac": "aa:c1:ab:9f:78:d7",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "Spine2",
+        "interface": "eth4",
+        "mac": "aa:c1:ab:e3:b8:c4",
+        "peer": "z"
+      },
+      "z": {
+        "node": "Leaf4",
+        "interface": "eth2",
+        "mac": "aa:c1:ab:d6:be:27",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "Spine2",
+        "interface": "eth5",
+        "mac": "aa:c1:ab:9e:3e:a0",
+        "peer": "z"
+      },
+      "z": {
+        "node": "Leaf5",
+        "interface": "eth2",
+        "mac": "aa:c1:ab:1c:e3:ec",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "Spine2",
+        "interface": "eth6",
+        "mac": "aa:c1:ab:40:fe:aa",
+        "peer": "z"
+      },
+      "z": {
+        "node": "Leaf6",
+        "interface": "eth2",
+        "mac": "aa:c1:ab:cf:ac:99",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "Leaf1",
+        "interface": "eth3",
+        "mac": "aa:c1:ab:79:a3:9c",
+        "peer": "z"
+      },
+      "z": {
+        "node": "Leaf2",
+        "interface": "eth3",
+        "mac": "aa:c1:ab:ad:25:f8",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "Leaf1",
+        "interface": "eth4",
+        "mac": "aa:c1:ab:21:9c:b7",
+        "peer": "z"
+      },
+      "z": {
+        "node": "Leaf2",
+        "interface": "eth4",
+        "mac": "aa:c1:ab:74:ad:92",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "Leaf3",
+        "interface": "eth3",
+        "mac": "aa:c1:ab:d0:78:8e",
+        "peer": "z"
+      },
+      "z": {
+        "node": "Leaf4",
+        "interface": "eth3",
+        "mac": "aa:c1:ab:0c:8d:e9",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "Leaf3",
+        "interface": "eth4",
+        "mac": "aa:c1:ab:cf:fd:6d",
+        "peer": "z"
+      },
+      "z": {
+        "node": "Leaf4",
+        "interface": "eth4",
+        "mac": "aa:c1:ab:ae:de:cc",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "Leaf1",
+        "interface": "eth5",
+        "mac": "aa:c1:ab:88:14:23",
+        "peer": "z"
+      },
+      "z": {
+        "node": "Host-A",
+        "interface": "eth1",
+        "mac": "aa:c1:ab:07:ea:59",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "Leaf1",
+        "interface": "eth6",
+        "mac": "aa:c1:ab:55:bc:40",
+        "peer": "z"
+      },
+      "z": {
+        "node": "Host-B",
+        "interface": "eth1",
+        "mac": "aa:c1:ab:7e:33:ef",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "Leaf2",
+        "interface": "eth5",
+        "mac": "aa:c1:ab:eb:45:b3",
+        "peer": "z"
+      },
+      "z": {
+        "node": "Host-A",
+        "interface": "eth2",
+        "mac": "aa:c1:ab:50:93:c9",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "Leaf2",
+        "interface": "eth6",
+        "mac": "aa:c1:ab:4b:41:5c",
+        "peer": "z"
+      },
+      "z": {
+        "node": "Host-B",
+        "interface": "eth2",
+        "mac": "aa:c1:ab:53:bc:17",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "Leaf3",
+        "interface": "eth5",
+        "mac": "aa:c1:ab:5b:7b:ea",
+        "peer": "z"
+      },
+      "z": {
+        "node": "Host-C",
+        "interface": "eth1",
+        "mac": "aa:c1:ab:0a:51:88",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "Leaf3",
+        "interface": "eth6",
+        "mac": "aa:c1:ab:ed:1b:fa",
+        "peer": "z"
+      },
+      "z": {
+        "node": "Host-D",
+        "interface": "eth1",
+        "mac": "aa:c1:ab:e5:57:35",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "Leaf4",
+        "interface": "eth5",
+        "mac": "aa:c1:ab:3f:bd:71",
+        "peer": "z"
+      },
+      "z": {
+        "node": "Host-C",
+        "interface": "eth2",
+        "mac": "aa:c1:ab:a6:e7:6d",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "Leaf4",
+        "interface": "eth6",
+        "mac": "aa:c1:ab:e3:ad:b5",
+        "peer": "z"
+      },
+      "z": {
+        "node": "Host-D",
+        "interface": "eth2",
+        "mac": "aa:c1:ab:f8:11:71",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "Leaf5",
+        "interface": "eth5",
+        "mac": "aa:c1:ab:88:0c:16",
+        "peer": "z"
+      },
+      "z": {
+        "node": "Host-E",
+        "interface": "eth1",
+        "mac": "aa:c1:ab:56:d8:24",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "Leaf5",
+        "interface": "eth6",
+        "mac": "aa:c1:ab:89:d3:7e",
+        "peer": "z"
+      },
+      "z": {
+        "node": "Host-F",
+        "interface": "eth1",
+        "mac": "aa:c1:ab:75:a5:dc",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "Leaf6",
+        "interface": "eth5",
+        "mac": "aa:c1:ab:5d:15:5c",
+        "peer": "z"
+      },
+      "z": {
+        "node": "Host-E",
+        "interface": "eth2",
+        "mac": "aa:c1:ab:23:c8:27",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "Leaf6",
+        "interface": "eth6",
+        "mac": "aa:c1:ab:5b:11:5a",
+        "peer": "z"
+      },
+      "z": {
+        "node": "Host-F",
+        "interface": "eth2",
+        "mac": "aa:c1:ab:52:34:8b",
+        "peer": "a"
+      }
+    }
+  ]
+}

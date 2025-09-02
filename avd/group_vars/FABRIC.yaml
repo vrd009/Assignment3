@@ -1,0 +1,166 @@
+#Common vars
+ansible_user: admin
+ansible_password: admin
+ansible_network_os: eos
+ansible_connection: httpapi
+ansible_become: true
+ansible_httpapi_use_ssl: true
+ansible_httpapi_validate_certs: false
+ansible_become_method: enable
+ansible_become_password: admin
+ansible_httpapi_port: 443
+
+fabric_name: FABRIC
+
+p2p_uplinks_mtu: 1500
+
+# Local user configuration
+local_users:
+  - name: admin
+    privilege: 15
+    role: network-admin
+    sha512_password: $6$Qh0Ho/.lfdmm2YTX$cVMNZ3LiLwwSz43MMLgpiyglpbYHcBspK34Ldp4cC1ynC4qH6T1/.Amt0hhLn7ioWAfsCGFffsPXl48.8pmsy/
+
+service_routing_protocols_model: multi-agent
+
+# Default STP flavor as MSTP
+custom_structured_configuration_spanning_tree:
+  mode: mstp
+
+# Enable ip routing
+ip_routing: true
+
+# OOB MGMT Settings
+mgmt_interface: Management0
+mgmt_gateway: 172.20.20.1
+mgmt_interface_vrf: default
+
+# eAPI
+management_eapi:
+  enable_https: true
+  enable_http: true
+
+eos_cli: |
+  !
+  system l1
+     unsupported speed action error
+     unsupported error-correction action error
+  !
+
+underlay_routing_protocol: ebgp
+overlay_routing_protocol: ebgp
+
+bgp_default_ipv4_unicast: false
+bgp_distance:
+  external_routes: 20
+  internal_routes: 200
+  local_routes: 200
+bgp_update_wait_install: false
+bgp_update_wait_for_convergence: false
+
+
+spine:
+  defaults:
+    platform: cEOS-LAB
+    loopback_ipv4_pool: 10.255.0.0/27
+    bgp_as: 65100
+  nodes:
+    - name: Spine1
+      id: 1
+      mgmt_ip: 172.20.20.2/24
+
+    - name: Spine2
+      id: 2
+      mgmt_ip: 172.20.20.12/24
+
+l3leaf:
+  defaults:
+    # Set the relevant platform as each platform has different default values in Ansible AVD
+    platform: cEOS-LAB
+    # Pool of IPv4 addresses to configure interface Loopback0 used for BGP EVPN sessions
+    loopback_ipv4_pool: 10.255.0.0/27
+    # Offset all assigned loopback IP addresses.
+    # Required when the < loopback_ipv4_pool > is same for 2 different node_types (like spine and l3leaf) to avoid over-lapping IPs.
+    # For example, set the minimum offset l3leaf.defaults.loopback_ipv4_offset: < total # spine switches > or vice versa.
+    loopback_ipv4_offset: 2
+    # Definition of pool of IPs to be used as Virtual Tunnel EndPoint (VXLAN origin and destination IPs)
+    vtep_loopback_ipv4_pool: 10.255.1.0/27
+    # Ansible hostname of the devices used to establish neighborship (IP assignments and BGP peering)
+    uplink_switches:
+      - Spine1
+      - Spine2
+    uplink_interfaces:
+      - Ethernet1
+      - Ethernet2
+    mlag_interfaces:
+      - Ethernet3
+      - Ethernet4
+    uplink_ipv4_pool: 10.255.255.0/26
+    mlag_peer_ipv4_pool: 10.255.1.64/27
+    mlag_peer_l3_ipv4_pool: 10.255.1.96/27
+    virtual_router_mac_address: 00:1c:73:00:00:99
+    spanning_tree_priority: 4096
+
+  node_groups:
+    - group: POD_1
+      bgp_as: 65101
+      filter:
+        tenants:
+          - CUSTOMER_A
+        tags:
+          - pod1
+      nodes:
+        - name: Leaf1
+          id: 1
+          mgmt_ip: 172.20.20.4/24
+          uplink_switch_interfaces:
+            - Ethernet1
+            - Ethernet1
+        - name: Leaf2
+          id: 2
+          mgmt_ip: 172.20.20.9/24
+          uplink_switch_interfaces:
+            - Ethernet2
+            - Ethernet2
+    - group: POD_2
+      bgp_as: 65102
+      filter:
+        tenants:
+          - CUSTOMER_A
+        tags:
+          - pod2
+      nodes:
+        - name: Leaf3
+          id: 3
+          mgmt_ip: 172.20.20.3/24
+          uplink_switch_interfaces:
+            - Ethernet3
+            - Ethernet3
+        - name: Leaf4
+          id: 4
+          mgmt_ip: 172.20.20.15/24
+          uplink_switch_interfaces:
+            - Ethernet4
+            - Ethernet4
+    - group: POD_3
+      mlag: false
+      filter:
+        tenants:
+          - CUSTOMER_A
+        tags:
+          - pod3
+      nodes:
+        - name: Leaf5
+          id: 5
+          mgmt_ip: 172.20.20.10/24
+          bgp_as: 65103
+          uplink_switch_interfaces:
+            - Ethernet5
+            - Ethernet5
+        - name: Leaf6
+          id: 6
+          mgmt_ip: 172.20.20.5/24
+          bgp_as: 65104
+          uplink_switch_interfaces:
+            - Ethernet6
+            - Ethernet6        

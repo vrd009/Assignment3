@@ -1,0 +1,158 @@
+name: "varad-evpn"
+topology:
+  nodes:
+    Spine1:
+      kind: "ceos"
+      image: "ceos:4.34.1F"
+      binds:
+        - "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/sn/Spine1.txt:/mnt/flash/ceos-config:ro"
+    Spine2:
+      kind: "ceos"
+      image: "ceos:4.34.1F"
+      binds:
+        - "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/sn/Spine2.txt:/mnt/flash/ceos-config:ro"
+    Leaf1:
+      kind: "ceos"
+      image: "ceos:4.34.1F"
+      binds:
+        - "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/sn/Leaf1.txt:/mnt/flash/ceos-config:ro"
+    Leaf2:
+      kind: "ceos"
+      image: "ceos:4.34.1F"
+      binds:
+        - "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/sn/Leaf2.txt:/mnt/flash/ceos-config:ro"
+    Leaf3:
+      kind: "ceos"
+      image: "ceos:4.34.1F"
+      binds:
+        - "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/sn/Leaf3.txt:/mnt/flash/ceos-config:ro"
+    Leaf4:
+      kind: "ceos"
+      image: "ceos:4.34.1F"
+      binds:
+        - "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/sn/Leaf4.txt:/mnt/flash/ceos-config:ro"
+    Leaf5:
+      kind: "ceos"
+      image: "ceos:4.34.1F"
+      binds:
+        - "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/sn/Leaf5.txt:/mnt/flash/ceos-config:ro"
+    Leaf6:
+      kind: "ceos"
+      image: "ceos:4.34.1F"
+      binds:
+        - "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/sn/Leaf6.txt:/mnt/flash/ceos-config:ro"
+    Host-A:
+      kind: "ceos"
+      image: "ceos:4.34.1F"
+      binds:
+        - "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/sn/Host-A.txt:/mnt/flash/ceos-config:ro"
+    Host-B:
+      kind: "ceos"
+      image: "ceos:4.34.1F"
+      binds:
+        - "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/sn/Host-B.txt:/mnt/flash/ceos-config:ro"
+    Host-C:
+      kind: "ceos"
+      image: "ceos:4.34.1F"
+      binds:
+        - "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/sn/Host-C.txt:/mnt/flash/ceos-config:ro"
+    Host-D:
+      kind: "ceos"
+      image: "ceos:4.34.1F"
+      binds:
+        - "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/sn/Host-D.txt:/mnt/flash/ceos-config:ro"
+    Host-E:
+      kind: "ceos"
+      image: "ceos:4.34.1F"
+      binds:
+        - "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/sn/Host-E.txt:/mnt/flash/ceos-config:ro"
+    Host-F:
+      kind: "ceos"
+      image: "ceos:4.34.1F"
+      binds:
+        - "/home/clab_nfs_share/containerlab_topologies/varad/varad-evpn/sn/Host-F.txt:/mnt/flash/ceos-config:ro"
+  links:
+    - endpoints:
+        - "Spine1:eth1"
+        - "Leaf1:eth1"
+    - endpoints:
+        - "Spine1:eth2"
+        - "Leaf2:eth1"
+    - endpoints:
+        - "Spine1:eth3"
+        - "Leaf3:eth1"
+    - endpoints:
+        - "Spine1:eth4"
+        - "Leaf4:eth1"
+    - endpoints:
+        - "Spine1:eth5"
+        - "Leaf5:eth1"
+    - endpoints:
+        - "Spine1:eth6"
+        - "Leaf6:eth1"
+    - endpoints:
+        - "Spine2:eth1"
+        - "Leaf1:eth2"
+    - endpoints:
+        - "Spine2:eth2"
+        - "Leaf2:eth2"
+    - endpoints:
+        - "Spine2:eth3"
+        - "Leaf3:eth2"
+    - endpoints:
+        - "Spine2:eth4"
+        - "Leaf4:eth2"
+    - endpoints:
+        - "Spine2:eth5"
+        - "Leaf5:eth2"
+    - endpoints:
+        - "Spine2:eth6"
+        - "Leaf6:eth2"
+    - endpoints:
+        - "Leaf1:eth3"
+        - "Leaf2:eth3"
+    - endpoints:
+        - "Leaf1:eth4"
+        - "Leaf2:eth4"
+    - endpoints:
+        - "Leaf3:eth3"
+        - "Leaf4:eth3"
+    - endpoints:
+        - "Leaf3:eth4"
+        - "Leaf4:eth4"
+    - endpoints:
+        - "Leaf1:eth5"
+        - "Host-A:eth1"
+    - endpoints:
+        - "Leaf1:eth6"
+        - "Host-B:eth1"
+    - endpoints:
+        - "Leaf2:eth5"
+        - "Host-A:eth2"
+    - endpoints:
+        - "Leaf2:eth6"
+        - "Host-B:eth2"
+    - endpoints:
+        - "Leaf3:eth5"
+        - "Host-C:eth1"
+    - endpoints:
+        - "Leaf3:eth6"
+        - "Host-D:eth1"
+    - endpoints:
+        - "Leaf4:eth5"
+        - "Host-C:eth2"
+    - endpoints:
+        - "Leaf4:eth6"
+        - "Host-D:eth2"
+    - endpoints:
+        - "Leaf5:eth5"
+        - "Host-E:eth1"
+    - endpoints:
+        - "Leaf5:eth6"
+        - "Host-F:eth1"
+    - endpoints:
+        - "Leaf6:eth5"
+        - "Host-E:eth2"
+    - endpoints:
+        - "Leaf6:eth6"
+        - "Host-F:eth2"

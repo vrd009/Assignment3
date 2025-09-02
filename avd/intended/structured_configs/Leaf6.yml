@@ -1,0 +1,289 @@
+aaa_root:
+  disabled: true
+config_end: true
+enable_password:
+  disabled: true
+ethernet_interfaces:
+- name: Ethernet1
+  description: P2P_Spine1_Ethernet6
+  shutdown: false
+  mtu: 1500
+  ip_address: 10.255.255.21/31
+  peer: Spine1
+  peer_interface: Ethernet6
+  peer_type: spine
+  switchport:
+    enabled: false
+- name: Ethernet2
+  description: P2P_Spine2_Ethernet6
+  shutdown: false
+  mtu: 1500
+  ip_address: 10.255.255.23/31
+  peer: Spine2
+  peer_interface: Ethernet6
+  peer_type: spine
+  switchport:
+    enabled: false
+- name: Ethernet5
+  description: SERVER_HostE_Ethernet2
+  shutdown: false
+  channel_group:
+    id: 5
+    mode: active
+  peer: HostE
+  peer_interface: Ethernet2
+  peer_type: server
+  port_profile: pod3_servers
+- name: Ethernet6
+  description: SERVER_HostF_Ethernet2
+  shutdown: false
+  channel_group:
+    id: 6
+    mode: active
+  peer: HostF
+  peer_interface: Ethernet2
+  peer_type: server
+  port_profile: pod3_servers
+hostname: Leaf6
+ip_igmp_snooping:
+  globally_enabled: true
+ip_routing: true
+ip_virtual_router_mac_address: 00:1c:73:00:00:99
+local_users:
+- name: admin
+  privilege: 15
+  role: network-admin
+  sha512_password: $6$Qh0Ho/.lfdmm2YTX$cVMNZ3LiLwwSz43MMLgpiyglpbYHcBspK34Ldp4cC1ynC4qH6T1/.Amt0hhLn7ioWAfsCGFffsPXl48.8pmsy/
+loopback_interfaces:
+- name: Loopback0
+  description: ROUTER_ID
+  shutdown: false
+  ip_address: 10.255.0.8/32
+- name: Loopback1
+  description: VXLAN_TUNNEL_SOURCE
+  shutdown: false
+  ip_address: 10.255.1.8/32
+- name: Loopback10
+  description: DIAG_VRF_VRF_10
+  shutdown: false
+  vrf: VRF_10
+  ip_address: 10.255.10.8/32
+management_api_http:
+  enable_http: true
+  enable_https: true
+  enable_vrfs:
+  - name: default
+management_interfaces:
+- name: Management0
+  description: OOB_MANAGEMENT
+  shutdown: false
+  vrf: default
+  ip_address: 172.20.20.5/24
+  type: oob
+  gateway: 172.20.20.1
+metadata:
+  is_deployed: true
+  platform: cEOS-LAB
+  fabric_name: FABRIC
+port_channel_interfaces:
+- name: Port-Channel5
+  description: EVPN_PortChannel5
+  shutdown: false
+  evpn_ethernet_segment:
+    identifier: 0000:0000:0000:0000:0001
+    route_target: 00:00:00:00:00:01
+  lacp_id: 0000.0000.0001
+  spanning_tree_portfast: edge
+  switchport:
+    enabled: true
+    mode: trunk
+    trunk:
+      allowed_vlan: 10,20
+- name: Port-Channel6
+  description: EVPN_PortChannel6
+  shutdown: false
+  evpn_ethernet_segment:
+    identifier: 0000:0000:0000:0000:0002
+    route_target: 00:00:00:00:00:02
+  lacp_id: 0000.0000.0002
+  spanning_tree_portfast: edge
+  switchport:
+    enabled: true
+    mode: trunk
+    trunk:
+      allowed_vlan: 10,20
+prefix_lists:
+- name: PL-LOOPBACKS-EVPN-OVERLAY
+  sequence_numbers:
+  - sequence: 10
+    action: permit 10.255.0.0/27 eq 32
+  - sequence: 20
+    action: permit 10.255.1.0/27 eq 32
+route_maps:
+- name: RM-CONN-2-BGP
+  sequence_numbers:
+  - sequence: 10
+    type: permit
+    match:
+    - ip address prefix-list PL-LOOPBACKS-EVPN-OVERLAY
+router_bfd:
+  multihop:
+    interval: 300
+    min_rx: 300
+    multiplier: 3
+router_bgp:
+  as: '65104'
+  router_id: 10.255.0.8
+  distance:
+    external_routes: 20
+    internal_routes: 200
+    local_routes: 200
+  maximum_paths:
+    paths: 4
+    ecmp: 4
+  bgp:
+    default:
+      ipv4_unicast: false
+  peer_groups:
+  - name: IPv4-UNDERLAY-PEERS
+    type: ipv4
+    send_community: all
+    maximum_routes: 12000
+  - name: EVPN-OVERLAY-PEERS
+    type: evpn
+    update_source: Loopback0
+    bfd: true
+    ebgp_multihop: 3
+    send_community: all
+    maximum_routes: 0
+  neighbors:
+  - ip_address: 10.255.255.20
+    peer_group: IPv4-UNDERLAY-PEERS
+    remote_as: '65100'
+    peer: Spine1
+    description: Spine1_Ethernet6
+  - ip_address: 10.255.255.22
+    peer_group: IPv4-UNDERLAY-PEERS
+    remote_as: '65100'
+    peer: Spine2
+    description: Spine2_Ethernet6
+  - ip_address: 10.255.0.1
+    peer_group: EVPN-OVERLAY-PEERS
+    remote_as: '65100'
+    peer: Spine1
+    description: Spine1_Loopback0
+  - ip_address: 10.255.0.2
+    peer_group: EVPN-OVERLAY-PEERS
+    remote_as: '65100'
+    peer: Spine2
+    description: Spine2_Loopback0
+  redistribute:
+    connected:
+      enabled: true
+      route_map: RM-CONN-2-BGP
+  vlans:
+  - id: 10
+    tenant: CUSTOMER_A
+    rd: 10.255.0.8:10010
+    route_targets:
+      both:
+      - 10010:10010
+    redistribute_routes:
+    - learned
+  - id: 20
+    tenant: CUSTOMER_A
+    rd: 10.255.0.8:10020
+    route_targets:
+      both:
+      - 10020:10020
+    redistribute_routes:
+    - learned
+  address_family_evpn:
+    peer_groups:
+    - name: EVPN-OVERLAY-PEERS
+      activate: true
+  address_family_ipv4:
+    peer_groups:
+    - name: IPv4-UNDERLAY-PEERS
+      activate: true
+    - name: EVPN-OVERLAY-PEERS
+      activate: false
+  vrfs:
+  - name: VRF_10
+    rd: 10.255.0.8:10
+    route_targets:
+      import:
+      - address_family: evpn
+        route_targets:
+        - '10:10'
+      export:
+      - address_family: evpn
+        route_targets:
+        - '10:10'
+    router_id: 10.255.0.8
+    redistribute:
+      connected:
+        enabled: true
+service_routing_protocols_model: multi-agent
+spanning_tree:
+  mode: mstp
+static_routes:
+- vrf: default
+  prefix: 0.0.0.0/0
+  next_hop: 172.20.20.1
+transceiver_qsfp_default_mode_4x10: true
+virtual_source_nat_vrfs:
+- name: VRF_10
+  ip_address: 10.255.10.8
+vlan_interfaces:
+- name: Vlan10
+  description: VRF_10_VLAN_10
+  shutdown: false
+  vrf: VRF_10
+  ip_address_virtual: 10.10.10.1/24
+  tenant: CUSTOMER_A
+  tags:
+  - pod1
+  - pod2
+  - pod3
+- name: Vlan20
+  description: VRF_10_VLAN_20
+  shutdown: false
+  vrf: VRF_10
+  ip_address_virtual: 10.10.20.1/24
+  tenant: CUSTOMER_A
+  tags:
+  - pod1
+  - pod3
+vlan_internal_order:
+  allocation: ascending
+  range:
+    beginning: 1006
+    ending: 1199
+vlans:
+- id: 10
+  name: VRF_10_VLAN_10
+  tenant: CUSTOMER_A
+- id: 20
+  name: VRF_10_VLAN_20
+  tenant: CUSTOMER_A
+vrfs:
+- name: default
+  ip_routing: false
+- name: VRF_10
+  ip_routing: true
+  tenant: CUSTOMER_A
+vxlan_interface:
+  vxlan1:
+    description: Leaf6_VTEP
+    vxlan:
+      source_interface: Loopback1
+      udp_port: 4789
+      vlans:
+      - id: 10
+        vni: 10010
+      - id: 20
+        vni: 10020
+      vrfs:
+      - name: VRF_10
+        vni: 10
